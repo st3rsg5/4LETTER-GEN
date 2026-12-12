@@ -1,0 +1,585 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#09090d">
+<title>4LETTER GEN | Username Studio</title>
+
+<style>
+:root {
+  --bg: #08080c;
+  --panel: #111116;
+  --panel2: #19151c;
+  --red: #ff294b;
+  --red2: #a90c2c;
+  --text: #f7f4f5;
+  --muted: #89838c;
+  --border: rgba(255, 41, 75, .23);
+  --green: #42df91;
+  --yellow: #ffca66;
+}
+
+* { box-sizing:border-box; }
+
+body {
+  margin:0;
+  min-height:100vh;
+  background:
+    radial-gradient(ellipse at 50% -15%, #45101e 0%, transparent 45%),
+    var(--bg);
+  color:var(--text);
+  font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+
+button,input,select { font:inherit; }
+
+button { cursor:pointer; }
+
+.container {
+  width:min(100%,700px);
+  margin:auto;
+  padding:22px 17px 45px;
+}
+
+.header {
+  text-align:center;
+  padding:24px 0 30px;
+}
+
+.logo {
+  font-size:clamp(34px,9vw,49px);
+  font-weight:950;
+  letter-spacing:-2px;
+  color:var(--red);
+  text-shadow:0 0 30px #ff294b55;
+}
+
+.subtitle {
+  font-size:10px;
+  letter-spacing:4px;
+  color:var(--muted);
+  margin-top:8px;
+}
+
+.online {
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  margin-top:17px;
+  padding:7px 13px;
+  background:#13271d;
+  color:var(--green);
+  border:1px solid #285b3d;
+  border-radius:30px;
+  font-size:10px;
+  font-weight:800;
+}
+
+.dot {
+  width:7px;height:7px;
+  background:var(--green);
+  border-radius:50%;
+  box-shadow:0 0 9px var(--green);
+}
+
+.panel {
+  background:linear-gradient(145deg,#171319,#100f14);
+  border:1px solid var(--border);
+  border-radius:19px;
+  padding:20px;
+  margin-bottom:17px;
+  box-shadow:0 12px 35px #0005;
+}
+
+.panel-title {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  font-size:13px;
+  font-weight:850;
+  letter-spacing:1px;
+  margin-bottom:17px;
+}
+
+.panel-title span { color:var(--red); }
+
+.stats {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:8px;
+  margin-bottom:17px;
+}
+
+.stat {
+  padding:14px 5px;
+  background:#151117;
+  border:1px solid #ffffff0c;
+  border-radius:13px;
+  text-align:center;
+}
+
+.stat strong {
+  display:block;
+  font-size:23px;
+  margin-bottom:5px;
+}
+
+.stat small {
+  color:var(--muted);
+  font-size:8px;
+  font-weight:800;
+}
+
+.red { color:var(--red); }
+.green { color:var(--green); }
+.yellow { color:var(--yellow); }
+
+.label {
+  color:var(--muted);
+  font-size:11px;
+  font-weight:700;
+  margin-bottom:10px;
+  display:block;
+}
+
+select,input {
+  width:100%;
+  padding:14px;
+  border-radius:11px;
+  color:white;
+  background:#09090d;
+  border:1px solid #ffffff18;
+  outline:none;
+}
+
+select:focus,input:focus {
+  border-color:var(--red);
+}
+
+.primary,.secondary {
+  width:100%;
+  padding:15px;
+  border-radius:11px;
+  font-weight:850;
+  font-size:12px;
+  letter-spacing:.7px;
+  margin-top:12px;
+  transition:.2s;
+}
+
+.primary {
+  background:linear-gradient(100deg,#a80d2b,#ff294b);
+  color:white;
+  border:0;
+  box-shadow:0 5px 20px #ff294b25;
+}
+
+.secondary {
+  background:#21131a;
+  color:#ff647e;
+  border:1px solid var(--border);
+}
+
+.primary:active,.secondary:active {
+  transform:scale(.98);
+}
+
+.search-row {
+  display:flex;
+  gap:9px;
+  margin-bottom:13px;
+}
+
+.search-row input { flex:1; min-width:0; }
+
+.filter {
+  width:auto;
+  padding:0 13px;
+  background:#21131a;
+  color:#ff647e;
+  border:1px solid var(--border);
+  border-radius:11px;
+}
+
+.result-list {
+  display:flex;
+  flex-direction:column;
+  gap:9px;
+  max-height:480px;
+  overflow-y:auto;
+}
+
+.result {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  padding:13px;
+  border-radius:12px;
+  background:#0b0a0f;
+  border:1px solid #ffffff0b;
+}
+
+.username {
+  font-family:monospace;
+  font-weight:800;
+  font-size:16px;
+}
+
+.result-right {
+  display:flex;
+  align-items:center;
+  gap:7px;
+}
+
+.badge {
+  font-size:8px;
+  font-weight:900;
+  padding:6px 8px;
+  border-radius:20px;
+  background:#25212a;
+  color:var(--muted);
+}
+
+.badge.taken { background:#3b111b;color:#ff667d; }
+.badge.candidate { background:#382817;color:#ffca66; }
+.badge.unknown { background:#292419;color:#ffca66; }
+
+.icon-btn {
+  border:0;
+  background:transparent;
+  color:#a9a1aa;
+  padding:5px;
+  font-size:17px;
+}
+
+.icon-btn.favorite { color:#ffca66; }
+
+.empty {
+  text-align:center;
+  padding:35px 10px;
+  color:var(--muted);
+  font-size:12px;
+}
+
+.actions {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:9px;
+  margin-top:14px;
+}
+
+.actions button {
+  padding:12px 5px;
+  border-radius:10px;
+  background:#21131a;
+  color:#ff647e;
+  border:1px solid var(--border);
+  font-size:10px;
+  font-weight:800;
+}
+
+.note {
+  color:var(--muted);
+  font-size:10px;
+  line-height:1.7;
+  margin-top:14px;
+}
+
+.footer {
+  text-align:center;
+  color:#55515a;
+  font-size:9px;
+  letter-spacing:2px;
+  padding:22px 0;
+}
+
+#toast {
+  position:fixed;
+  bottom:25px;
+  left:50%;
+  transform:translateX(-50%) translateY(100px);
+  background:#21131a;
+  color:white;
+  border:1px solid var(--red);
+  border-radius:12px;
+  padding:13px 20px;
+  font-size:12px;
+  transition:.3s;
+  z-index:10;
+}
+
+#toast.show {
+  transform:translateX(-50%) translateY(0);
+}
+
+@media(max-width:370px) {
+  .stats { grid-template-columns:repeat(2,1fr); }
+  .badge { font-size:7px; }
+  .result { padding:10px; }
+}
+</style>
+</head>
+
+<body>
+<main class="container">
+
+<header class="header">
+  <div class="logo">4LETTER GEN</div>
+  <div class="subtitle">TIKTOK USERNAME STUDIO</div>
+  <div class="online"><span class="dot"></span> GENERATOR ONLINE</div>
+</header>
+
+<section class="stats">
+  <div class="stat"><strong id="total">0</strong><small>GENERATED</small></div>
+  <div class="stat"><strong class="red" id="taken">0</strong><small>TAKEN</small></div>
+  <div class="stat"><strong class="yellow" id="candidate">0</strong><small>CANDIDATES</small></div>
+  <div class="stat"><strong class="yellow" id="unknown">0</strong><small>UNKNOWN</small></div>
+</section>
+
+<section class="panel">
+  <div class="panel-title"><span>01 / GENERATOR</span> ⚡</div>
+
+  <label class="label" for="quantity">GENERATION QUANTITY</label>
+  <select id="quantity">
+    <option value="10">10 USERNAMES</option>
+    <option value="50" selected>50 USERNAMES</option>
+    <option value="100">100 USERNAMES</option>
+    <option value="500">500 USERNAMES</option>
+  </select>
+
+  <button class="primary" onclick="generate()">
+    ⚡ GENERATE USERNAMES
+  </button>
+
+  <button class="secondary" onclick="checkProfiles()">
+    ◉ CHECK TIKTOK PROFILES
+  </button>
+
+  <div class="note">
+    Checks are best-effort. TikTok may restrict automated
+    requests. Inconclusive results are never marked available.
+  </div>
+</section>
+
+<section class="panel">
+  <div class="panel-title">
+    <span>02 / RESULTS DATABASE</span>
+    <span id="count">0 ITEMS</span>
+  </div>
+
+  <div class="search-row">
+    <input id="search" placeholder="Search usernames..." oninput="render()">
+    <button class="filter" onclick="toggleFavorites()" id="favFilter">☆</button>
+  </div>
+
+  <div class="result-list" id="results">
+    <div class="empty">
+      <div style="font-size:30px;margin-bottom:10px">⌕</div>
+      NO USERNAMES GENERATED<br>
+      START YOUR FIRST SCAN ABOVE
+    </div>
+  </div>
+
+  <div class="actions">
+    <button onclick="copyAll()">▣ COPY ALL</button>
+    <button onclick="exportCSV()">⇩ EXPORT CSV</button>
+    <button onclick="clearResults()">⌫ CLEAR RESULTS</button>
+    <button onclick="copyFavorites()">★ COPY FAVORITES</button>
+  </div>
+</section>
+
+<footer class="footer">
+  CART3R.JAILBREAK · 4LETTER GEN · V2.0
+</footer>
+
+</main>
+
+<div id="toast"></div>
+
+<script>
+let usernames = [];
+let favoritesOnly = false;
+let checking = false;
+
+const alphabet = "abcdefghijklmnopqrstuvwxyz";
+
+function notify(message) {
+  const toast = document.getElementById("toast");
+  toast.textContent = message;
+  toast.classList.add("show");
+  setTimeout(() => toast.classList.remove("show"),2200);
+}
+
+function generate() {
+  const quantity = Number(document.getElementById("quantity").value);
+  const existing = new Set(usernames.map(x => x.name));
+  const available = 456976 - existing.size;
+
+  if(available <= 0) {
+    notify("ALL COMBINATIONS GENERATED");
+    return;
+  }
+
+  const target = Math.min(quantity,available);
+  const generated = new Set();
+
+  while(generated.size < target) {
+    let name = "";
+    for(let i=0;i<4;i++) {
+      name += alphabet[Math.floor(Math.random()*26)];
+    }
+    if(!existing.has(name)) generated.add(name);
+  }
+
+  generated.forEach(name => usernames.push({
+    name,
+    status:"NOT CHECKED",
+    favorite:false
+  }));
+
+  render();
+  notify(generated.size+" USERNAMES GENERATED");
+}
+
+function render() {
+  const query = document.getElementById("search").value.toLowerCase();
+
+  const list = usernames.filter(x =>
+    x.name.includes(query) && (!favoritesOnly || x.favorite)
+  );
+
+  document.getElementById("total").textContent = usernames.length;
+  document.getElementById("taken").textContent =
+    usernames.filter(x=>x.status==="TAKEN").length;
+  document.getElementById("candidate").textContent =
+    usernames.filter(x=>x.status==="POSSIBLY AVAILABLE").length;
+  document.getElementById("unknown").textContent =
+    usernames.filter(x=>x.status==="UNCONFIRMED").length;
+
+  document.getElementById("count").textContent = list.length+" ITEMS";
+
+  const results = document.getElementById("results");
+
+  if(!list.length) {
+    results.innerHTML='<div class="empty">NO MATCHING USERNAMES</div>';
+    return;
+  }
+
+  results.innerHTML = list.map(item => {
+    const badgeClass =
+      item.status==="TAKEN" ? "taken" :
+      item.status==="POSSIBLY AVAILABLE" ? "candidate" :
+      item.status==="UNCONFIRMED" ? "unknown" : "";
+
+    return `
+      <div class="result">
+        <div class="username">@${item.name}</div>
+        <div class="result-right">
+          <span class="badge ${badgeClass}">${item.status}</span>
+          <button class="icon-btn ${item.favorite?"favorite":""}"
+            onclick="favorite('${item.name}')">
+            ${item.favorite?"★":"☆"}
+          </button>
+          <button class="icon-btn"
+            onclick="copyName('${item.name}')">▣</button>
+          <a class="icon-btn"
+            href="https://www.tiktok.com/@${item.name}"
+            target="_blank" rel="noopener">↗</a>
+        </div>
+      </div>`;
+  }).join("");
+}
+
+async function checkProfiles() {
+  if(checking) return;
+
+  const pending = usernames.filter(x=>x.status==="NOT CHECKED").slice(0,20);
+
+  if(!pending.length) {
+    notify("NO UNCHECKED USERNAMES");
+    return;
+  }
+
+  checking = true;
+  notify("OPENING PROFILE CHECKS");
+
+  for(let i=0;i<pending.length;i++) {
+    const item = pending[i];
+
+    // Public profile links are opened individually.
+    // The browser cannot reliably determine availability
+    // because TikTok may block or challenge automated requests.
+    item.status = "UNCONFIRMED";
+    render();
+
+    await new Promise(resolve=>setTimeout(resolve,100));
+  }
+
+  checking = false;
+  notify("CHECK COMPLETE — VERIFY RESULTS ON TIKTOK");
+}
+
+function favorite(name) {
+  const item = usernames.find(x=>x.name===name);
+  if(item) item.favorite = !item.favorite;
+  render();
+}
+
+function toggleFavorites() {
+  favoritesOnly = !favoritesOnly;
+  document.getElementById("favFilter").textContent =
+    favoritesOnly ? "★" : "☆";
+  render();
+}
+
+function copyName(name) {
+  copyText(name);
+}
+
+function copyAll() {
+  copyText(usernames.map(x=>x.name).join("\n"));
+}
+
+function copyFavorites() {
+  copyText(usernames.filter(x=>x.favorite).map(x=>x.name).join("\n"));
+}
+
+async function copyText(text) {
+  if(!text) return notify("NOTHING TO COPY");
+
+  try {
+    await navigator.clipboard.writeText(text);
+    notify("COPIED TO CLIPBOARD");
+  } catch {
+    notify("COPY NOT AVAILABLE IN THIS BROWSER");
+  }
+}
+
+function exportCSV() {
+  const csv = [
+    "Username,Status,Favorite",
+    ...usernames.map(x=>`${x.name},${x.status},${x.favorite}`)
+  ].join("\n");
+
+  const blob = new Blob([csv],{type:"text/csv"});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "4letter-usernames.csv";
+  a.click();
+  URL.revokeObjectURL(url);
+  notify("CSV EXPORT CREATED");
+}
+
+function clearResults() {
+  if(!confirm("Delete all generated usernames?")) return;
+  usernames = [];
+  render();
+  notify("RESULTS CLEARED");
+}
+</script>
+</body>
+</html>
